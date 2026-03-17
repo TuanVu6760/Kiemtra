@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng ký tài khoản sinh viên</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; }
+        .register-container { max-width: 400px; margin-top: 80px; }
+    </style>
+</head>
+<body>
+<div class="container register-container">
+    <div class="card shadow">
+        <div class="card-header bg-success text-white text-center">
+            <h3 class="mb-0">ĐĂNG KÝ SINH VIÊN</h3>
+        </div>
+        <div class="card-body p-4">
+            <form th:action="@{/register}" th:object="${student}" method="post">
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Username</label>
+                    <input type="text" th:field="*{username}" class="form-control"
+                           placeholder="Nhập tên đăng nhập" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Password</label>
+                    <input type="password" th:field="*{password}" class="form-control"
+                           placeholder="Nhập mật khẩu" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Email</label>
+                    <input type="email" th:field="*{email}" class="form-control"
+                           placeholder="example@gmail.com" required>
+                </div>
+
+                <div class="mb-3 text-muted small">
+                    * Quyền mặc định khi đăng ký thành công là: <strong>STUDENT</strong>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-success">Đăng ký ngay</button>
+                    <a th:href="@{/login}" class="btn btn-outline-secondary">Đã có tài khoản? Đăng nhập</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>
